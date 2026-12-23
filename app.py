@@ -88,7 +88,10 @@ def logout():
 
 @app.route("/")
 def home():
-    return render_template("index.html", students=directory)
+    current_student = next(
+        (row for row in directory if row["id"] == session.get("student_id")), None
+    )
+    return render_template("index.html", students=directory, current_student=current_student)
 
 
 @app.route("/students")
