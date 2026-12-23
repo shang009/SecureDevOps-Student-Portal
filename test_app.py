@@ -90,4 +90,5 @@ def test_grade_page_keeps_url_private(client):
     signed_in(client)
     response = client.get("/grades/4821")
     assert response.status_code == 200
-    assert response.headers.get("Referrer-Policy") == "no-referrer"
+    policy = response.headers.get("Referrer-Policy")
+    assert policy == "no-referrer"
