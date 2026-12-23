@@ -1,10 +1,31 @@
 <!doctype html>
-<html lang="en"><title>Student Portal sign in</title>
-<h1>Student sign in</h1>
-<form method="post">
-    <input type="hidden" name="csrf" value="{{ session.csrf }}">
-    <label>Student ID <input name="student_id" required pattern="[0-9]{4}" autocomplete="username"></label>
-    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
-    <button>Sign in</button>
-</form>
-<a href="/">Home</a></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal sign in</title>
+</head>
+<body>
+<main>
+    <h1>Student sign in</h1>
+    <p>Use your four-digit student ID and your password to view your grade.</p>
+    <form method="post">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <p>
+            <label for="student-id">Student ID</label>
+            <input id="student-id" name="student_id" required pattern="[0-9]{4}"
+                   inputmode="numeric" minlength="4" maxlength="4"
+                   autocomplete="username" aria-describedby="id-help">
+            <small id="id-help">Enter exactly four digits.</small>
+        </p>
+        <p>
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required
+                   autocomplete="current-password">
+        </p>
+        <button type="submit">Sign in</button>
+    </form>
+    <a href="/">Home</a>
+</main>
+</body>
+</html>
