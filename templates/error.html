@@ -1,5 +1,26 @@
 <!doctype html>
-<html lang="en"><title>Student Portal</title>
-<h1>{{ code }} - Request unavailable</h1>
-<p>{{ {401:"Check your ID and password.",403:"Refresh the form and try again.",404:"Record or page unavailable."}.get(code,"Please try again later.") }}</p>
-<a href="/">Home</a></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ code }} ? Student Portal</title>
+</head>
+<body>
+<main>
+    {% set messages = {
+        401: ("Sign in failed", "Check your student ID and password, then try again."),
+        403: ("Request could not be verified", "Your form may have expired. Reopen the sign-in page before trying again."),
+        404: ("Page unavailable", "The page or record is unavailable. Check the address or return home."),
+        413: ("Request too large", "Return to the form and check the information you entered.")
+    } %}
+    <h1>{{ code }} ? {{ messages.get(code, ("Request unavailable", ""))[0] }}</h1>
+    <p>{{ messages.get(code, ("", "Please try again later."))[1] }}</p>
+    <nav aria-label="Recovery options">
+        {% if code in (401, 403, 413) %}
+        <a href="{{ url_for('login') }}">Return to sign in</a>
+        {% endif %}
+        <a href="{{ url_for('home') }}">Home</a>
+    </nav>
+</main>
+</body>
+</html>
