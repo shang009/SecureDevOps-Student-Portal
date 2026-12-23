@@ -84,3 +84,11 @@ def test_ready_and_headers(client):
     assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
     assert not app.debug
     assert client.post("/login", data={"password": "x"*9000}).status_code == 413
+
+
+def test_grade_page_keeps_url_private(client):
+    signed_in(client)
+    response = client.get("/grades/4821")
+    assert response.status_code == 200
+    policy = response.headers.get("Referrer-Policy")
+    assert policy == "no-referrer"
