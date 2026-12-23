@@ -36,7 +36,13 @@ In another PowerShell in the same folder run the following. The tests generate f
 .\.venv\Scripts\python -m pytest -v
 ```
 
-Expect 12 cases. The original four remain, with authentication added before grade checks. See test_app.py for the added privacy, session, missing-key and readiness cases. A local pass does not prove GitHub enforced this check.
+Check that every collected test passes. Run the following to see the exact count for your branch.
+
+```powershell
+.\.venv\Scripts\python -m pytest --collect-only -q
+```
+
+The original four remain, with authentication added before grade checks. See test_app.py for the added privacy, session, missing-key and readiness cases. A local pass does not prove GitHub enforced this check.
 
 ## Assignment image on a clean machine
 
@@ -97,15 +103,15 @@ kubectl --context docker-desktop -n $ns get pods -l app=student-portal -w
 
 When a new pod name shows 1/1 and the surviving pod is ready, press Ctrl+C. Repeat the service check. Save both names and readiness counts before and after. The Deployment maintains replicas through a ReplicaSet. The readiness probe controls traffic eligibility.
 
+## Privacy checks for the live demo
+
+Use only the invented students. The directory can show their names and IDs. Check the grade page after signing in, then sign out and revisit it. The browser should return to sign-in. The server should also keep grade URLs out of the Referer header on subsequent requests. The test suite checks this policy independently of browser defaults.
+
 ## GitHub handoff
 
 The original workflow already covered push and pull_request. The revised test job uses Python 3.12, read-only repository access and disposable test keys. A separate main-push job checks only that a CI-only repository secret named SECRET_KEY has at least 32 characters. Use a fresh, random, independent value stored privately via GitHub Actions repository secrets. No secret is passed to PR test code. This check does not deploy the application.
 
 Require a pull request for main, one independent partner approval, dismissal of stale approvals, no bypasses, and the actual Actions test check after its first run. Restrict eligible reviewers to the partner where repository permissions allow. One approval alone does not guarantee a particular partner. Never require the push-only secret-check job on a PR. Confirm the rule applies to administrators too. Preserve any existing stronger settings. No live GitHub configuration is implied by this file.
-
-## Privacy checks for the live demo
-
-Use only the invented students. The directory can show their names and IDs. Check the grade page after signing in, then sign out and revisit it. The browser should return to sign-in. The server should also keep grade URLs out of the Referer header on subsequent requests. The test suite checks this policy independently of browser defaults.
 
 ## AI assistance
 
