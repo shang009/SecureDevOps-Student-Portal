@@ -113,6 +113,8 @@ The original workflow already covered push and pull_request. The revised test jo
 
 Require a pull request for main, one independent partner approval, dismissal of stale approvals, no bypasses, and the actual Actions test check after its first run. Restrict eligible reviewers to the partner where repository permissions allow. One approval alone does not guarantee a particular partner. Never require the push-only secret-check job on a PR. Confirm the rule applies to administrators too. Preserve any existing stronger settings. No live GitHub configuration is implied by this file.
 
+For a deployment verification checklist and troubleshooting steps, see [Local deployment checklist](docs/deployment-checklist.md).
+
 ## AI assistance
 
 OpenAI Codex adapted the supplied portal, wrote tests, changed local deployment configuration, ran lab checks and drafted documentation. No team commit, independent review or authorship claim follows from these activities. Reconcile the disclosure with the actual course policy before submission.
