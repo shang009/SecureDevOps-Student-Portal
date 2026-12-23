@@ -1,28 +1,39 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>Student Portal</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal dashboard</title>
 </head>
 <body>
+<main>
     <h1>SecureDevOps Student Portal</h1>
-    <p>Welcome to the student management system.</p>
-
-    <h2>Students</h2>
-
-    {% for student in students %}
-        <p>{{ student.name }} - ID: {{ student.id }}</p>
-    {% endfor %}
-
-    <a href="/students">View all students</a>
-    {% if session.get("student_id") %}
-    <a href="{{ url_for('grades', student_id=session.student_id) }}">My grade</a>
-    <form method="post" action="/logout">
-        <input type="hidden" name="csrf" value="{{ session.csrf }}">
-        <button>Sign out</button>
-    </form>
-    {% else %}
-    <a href="/login">Sign in to see my grade</a>
-    {% endif %}
+    <section aria-labelledby="dashboard-title">
+        <h2 id="dashboard-title">Student dashboard</h2>
+        {% if current_student %}
+        <p>Welcome, {{ current_student.name }}.</p>
+        <nav aria-label="Your account">
+            <a href="{{ url_for('grades', student_id=current_student.id) }}">My grade</a>
+        </nav>
+        <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+            <button type="submit">Sign out</button>
+        </form>
+        {% else %}
+        <p>Sign in to view your own grade.</p>
+        <a href="{{ url_for('login') }}">Sign in</a>
+        {% endif %}
+    </section>
+    <section aria-labelledby="directory-title">
+        <h2 id="directory-title">Student directory</h2>
+        <p>The public directory contains names and IDs only.</p>
+        <a href="{{ url_for('student_list') }}">View all students</a>
+        <ul>
+            {% for student in students %}
+            <li>{{ student.name }} ? ID: {{ student.id }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
 </body>
 </html>
