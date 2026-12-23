@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Portal</title>
+</head>
+<body>
+    <h1>SecureDevOps Student Portal</h1>
+    <p>Welcome to the student management system.</p>
+
+    <h2>Students</h2>
+
+    {% for student in students %}
+        <p>{{ student.name }} - ID: {{ student.id }}</p>
+    {% endfor %}
+
+    <a href="/students">View all students</a>
+    {% if session.get("student_id") %}
+    <a href="{{ url_for('grades', student_id=session.student_id) }}">My grade</a>
+    <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button>Sign out</button>
+    </form>
+    {% else %}
+    <a href="/login">Sign in to see my grade</a>
+    {% endif %}
+</body>
+</html>

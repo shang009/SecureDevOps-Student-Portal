@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grades</title>
+</head>
+<body>
+    <h1>Student Grade</h1>
+
+    <p>Name: {{ student.name }}</p>
+    <p>ID: {{ student.id }}</p>
+    <p>Grade: {{ student.grade }}</p>
+
+    <a href="/">Home</a>
+    {% if session.get("student_id") %}
+    <a href="{{ url_for('grades', student_id=session.student_id) }}">My grade</a>
+    <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button>Sign out</button>
+    </form>
+    {% else %}
+    <a href="/login">Sign in to see my grade</a>
+    {% endif %}
+</body>
+</html>

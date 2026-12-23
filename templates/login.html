@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><title>Student Portal sign in</title>
+<h1>Student sign in</h1>
+<form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Student ID <input name="student_id" required pattern="[0-9]{4}" autocomplete="username"></label>
+    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button>Sign in</button>
+</form>
+<a href="/">Home</a></html>

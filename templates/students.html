@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+    <h1>Student List</h1>
+
+    {% for student in students %}
+        <p>
+            {{ student.name }}
+            - ID: {{ student.id }}
+        </p>
+    {% endfor %}
+
+    <a href="/">Home</a>
+    {% if session.get("student_id") %}
+    <a href="{{ url_for('grades', student_id=session.student_id) }}">My grade</a>
+    <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button>Sign out</button>
+    </form>
+    {% else %}
+    <a href="/login">Sign in to see my grade</a>
+    {% endif %}
+</body>
+</html>
